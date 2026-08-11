@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "Chi siamo",
+    "gallery": "Galleria",
+    "reviews": "Recensioni",
+    "contact": "Contatti"
+  },
+  "hero": {
+    "eyebrow": "Dal 1964 · Matera",
+    "titleLine1": "Dai pronti cuoci",
+    "titleLine2": "ai cibi cotti",
+    "subtitle": "Tagli pregiati di bovini, suini, ovini e pollame, insieme a specialità pronte a cuocere preparate ogni giorno con la cura artigianale della famiglia Chito.",
+    "cta1": "Scopri i nostri prodotti",
+    "cta2": "Vieni a trovarci",
+    "scroll": "Scorri"
+  },
+  "about": {
+    "eyebrow": "La nostra storia",
+    "title": "Chi siamo",
+    "paragraph1": "Avviata nel <b>1964</b> da <b>Eustachio Chito</b>, la macelleria non ha cambiato in oltre 50 anni la sua ubicazione storica. Dai primi anni '90 la gestione e la passione artigianale sono passate interamente nelle mani del figlio <b>Pasquale</b>.",
+    "paragraph2": "Accanto ai <b>tagli classici pregiati</b> di bovini, suini, ovini e pollame, proponiamo ogni giorno numerose alternative di <b>specialità e pronti a cuocere</b>: portate di carne sapientemente preparate e farcite con formaggi selezionati, verdure fresche o salumi locali, pronte per essere saltate in padella, passate alla piastra o cotte al forno.",
+    "badgeYear": "1964",
+    "badgeCaption": "seconda generazione",
+    "values": [
+      { "title": "Pronti a cuocere", "desc": "Portate farcite e preparate ogni giorno, pronte per padella, piastra o forno." },
+      { "title": "Consorzio Coalvi", "desc": "Affiliati al Consorzio di Tutela della Razza Piemontese: tracciabilità totale e benessere animale garantiti." },
+      { "title": "Spedizioni refrigerate", "desc": "Corrieri specializzati a temperatura controllata (0–4°C), dal nostro banco alla tua porta." }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Cosa puoi trovare nella nostra bottega",
+    "title": "Alcuni dei nostri prodotti",
+    "subtitle": "Un assaggio visivo del nostro lavoro quotidiano in bottega, a Matera.",
+    "items": [
+      { "title": "Salsiccia di vitello al pomodoro", "category": "Salumeria" },
+      { "title": "Costine di manzo", "category": "Alla griglia" },
+      { "title": "Straccetti di pollo con verdure", "category": "Pronti a cuocere" },
+      { "title": "Straccetti di pollo con asparagi e funghi", "category": "Pronti a cuocere" },
+      { "title": "Involtini di animelle", "category": "Specialità" },
+      { "title": "Braciole", "category": "Alla griglia" },
+      { "title": "Bombette", "category": "Specialità lucane" },
+      { "title": "Straccetti alla romana", "category": "Pronti a cuocere" },
+      { "title": "Hamburger assortiti", "category": "Macelleria" },
+      { "title": "Straccetti di pollo impanati", "category": "Pronti a cuocere" },
+      { "title": "Zampina", "category": "Specialità lucane" },
+      { "title": "Ventagli di pollo", "category": "Pronti a cuocere" }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Cosa dicono di noi",
+    "title": "Le recensioni dei nostri clienti",
+    "subtitle": "Recensioni raccolte da Google — la fiducia si guadagna un cliente alla volta.",
+    "cta": "Lascia la tua recensione",
+    "verified": "Verificata",
+    "items": [
+      { "name": "Marco R.", "rating": 5, "text": "Carne di una qualità straordinaria. I loro pronti a cuocere salvano la cena con classe. Personale gentilissimo e super preparato!" },
+      { "name": "Giulia B.", "rating": 5, "text": "La vera tradizione unita all'innovazione. La costata frollata che ho preso per il weekend era semplicemente burro. Immancabile." },
+      { "name": "Alessandro V.", "rating": 5, "text": "Pulizia impeccabile, banco che sembra un'opera d'arte. I cibi cotti sono spaziali, si sente la qualità delle materie prime." },
+      { "name": "Elena M.", "rating": 5, "text": "Una sicurezza a tavola. Qualità costante e tagli personalizzati su richiesta. Consigliatissimo il loro carpaccio." },
+      { "name": "Rocco B.", "rating": 5, "text": "Ottima macelleria storica di Matera. Pasquale ti consiglia sempre al meglio. I gnummerieddi e gli involtini sono eccezionali, tradizione pura." },
+      { "name": "Annamaria L.", "rating": 5, "text": "Qualità della carne indiscutibile e massima igiene. I preparati pronti da cuocere sono fantasiosi, squisiti e risolvono la cena in pochi minuti." },
+      { "name": "Francesco P.", "rating": 5, "text": "Siamo stati consigliati per una brace tra amici: carne tenerissima, bombette spaziali e salsiccia eccezionale. Diventerà il mio punto di riferimento." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Vieni a trovarci",
+    "title": "Ti aspettiamo in bottega",
+    "subtitle": "Passa a trovarci, chiamaci o scrivici — la porta è sempre aperta.",
+    "addressLabel": "Indirizzo",
+    "address": "Via San Pardo 97, Matera (MT)",
+    "hoursLabel": "Orari",
+    "hours": [
+      { "day": "Lunedì", "time": "17:00 – 20:30" },
+      { "day": "Mar – Sab", "time": "08:30 – 14:00 · 17:00 – 20:30" },
+      { "day": "Domenica", "time": "Chiuso" }
+    ],
+    "phoneLabel": "Telefono",
+    "phone": "+39 0835 261984",
+    "emailLabel": "Email",
+    "email": "macelleriachito@gmail.com",
+    "mapNote": "Mappa interattiva"
+  }
+}

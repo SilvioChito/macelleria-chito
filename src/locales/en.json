@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "gallery": "Gallery",
+    "reviews": "Reviews",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Since 1964 · Matera",
+    "titleLine1": "From ready-to-cook",
+    "titleLine2": "to cooked dishes",
+    "subtitle": "Prized cuts of beef, pork, lamb and poultry, plus ready-to-cook specialities prepared every day with the Chito family's artisan care.",
+    "cta1": "Discover our products",
+    "cta2": "Come visit us",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "eyebrow": "Our story",
+    "title": "Who we are",
+    "paragraph1": "Founded in <b>1964</b> by <b>Eustachio Chito</b>, the butcher shop hasn't changed its historic location in over 50 years. Since the early 1990s, management and artisan passion have passed entirely into the hands of his son, <b>Pasquale</b>.",
+    "paragraph2": "Alongside <b>classic prized cuts</b> of beef, pork, lamb and poultry, we offer a daily selection of <b>specialities and ready-to-cook dishes</b>: meat expertly prepared and stuffed with selected cheeses, fresh vegetables or local cured meats, ready to be pan-seared, grilled or oven-baked.",
+    "badgeYear": "1964",
+    "badgeCaption": "second generation",
+    "values": [
+      { "title": "Ready to cook", "desc": "Stuffed, prepared dishes made fresh daily, ready for the pan, the grill or the oven." },
+      { "title": "Coalvi Consortium", "desc": "Proud members of the Piemontese Breed Protection Consortium: full traceability and animal welfare, guaranteed." },
+      { "title": "Refrigerated shipping", "desc": "Specialised couriers at controlled temperature (0–4°C), from our counter straight to your door." }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "What you'll find in our shop",
+    "title": "Some of our products",
+    "subtitle": "A visual taste of our everyday craft, from our shop in Matera.",
+    "items": [
+      { "title": "Veal sausage in tomato sauce", "category": "Charcuterie" },
+      { "title": "Beef short ribs", "category": "On the grill" },
+      { "title": "Chicken strips with vegetables", "category": "Ready to cook" },
+      { "title": "Chicken strips with asparagus and mushrooms", "category": "Ready to cook" },
+      { "title": "Sweetbread rolls", "category": "Specialities" },
+      { "title": "Pork chops", "category": "On the grill" },
+      { "title": "Bombette skewers", "category": "Local specialities" },
+      { "title": "Roman-style chicken strips", "category": "Ready to cook" },
+      { "title": "Assorted burgers", "category": "Butchery" },
+      { "title": "Breaded chicken strips", "category": "Ready to cook" },
+      { "title": "Zampina", "category": "Local specialities" },
+      { "title": "Chicken fan skewers", "category": "Ready to cook" }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "In our customers' words",
+    "title": "What our customers say",
+    "subtitle": "Reviews collected from Google — trust is earned one customer at a time.",
+    "cta": "Leave a review",
+    "verified": "Verified",
+    "items": [
+      { "name": "Marco R.", "rating": 5, "text": "Extraordinary quality meat. Their ready-to-cook dishes save dinner with style. Extremely kind and knowledgeable staff!" },
+      { "name": "Giulia B.", "rating": 5, "text": "True tradition combined with innovation. The aged ribeye I got for the weekend was simply like butter. A must." },
+      { "name": "Alessandro V.", "rating": 5, "text": "Impeccably clean, a counter that looks like a work of art. The cooked dishes are out of this world — you can taste the quality of the ingredients." },
+      { "name": "Elena M.", "rating": 5, "text": "A sure thing at the table. Consistent quality and custom cuts on request. Highly recommend their carpaccio." },
+      { "name": "Rocco B.", "rating": 5, "text": "A great historic butcher shop in Matera. Pasquale always gives the best advice. The gnummerieddi and involtini are exceptional — pure tradition." },
+      { "name": "Annamaria L.", "rating": 5, "text": "Unquestionable meat quality and top hygiene. The ready-to-cook dishes are inventive, delicious, and solve dinner in minutes." },
+      { "name": "Francesco P.", "rating": 5, "text": "Recommended for a barbecue with friends: incredibly tender meat, amazing bombette and outstanding sausage. It'll become my go-to." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Come visit us",
+    "title": "We'll be waiting for you",
+    "subtitle": "Stop by, call us, or write to us — the door is always open.",
+    "addressLabel": "Address",
+    "address": "Via San Pardo 97, Matera (MT), Italy",
+    "hoursLabel": "Hours",
+    "hours": [
+      { "day": "Monday", "time": "17:00 – 20:30" },
+      { "day": "Tue – Sat", "time": "8:30 – 14:00 · 17:00 – 20:30" },
+      { "day": "Sunday", "time": "Closed" }
+    ],
+    "phoneLabel": "Phone",
+    "phone": "+39 0835 261984",
+    "emailLabel": "Email",
+    "email": "macelleriachito@gmail.com",
+    "mapNote": "Interactive map"
+  }
+}

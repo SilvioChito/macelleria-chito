@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-marble text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-oxblood text-marble;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-marble;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-wood-light rounded-full;
+    border: 2px solid #e9dcc0;
+  }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply font-sans uppercase tracking-[0.35em] text-xs text-brass-dark font-medium;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.05];
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5 font-sans text-sm uppercase tracking-[0.2em]
+      bg-oxblood text-marble border border-oxblood-light/40 transition-all duration-500 ease-out
+      hover:bg-oxblood-light hover:tracking-[0.25em] hover:shadow-[0_0_30px_-5px_rgba(122,31,34,0.6)];
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5 font-sans text-sm uppercase tracking-[0.2em]
+      border border-brass-dark/50 text-brass-dark transition-all duration-500 ease-out
+      hover:bg-brass-dark hover:text-marble hover:tracking-[0.25em];
+  }
+
+  .btn-outline-inverse {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5 font-sans text-sm uppercase tracking-[0.2em]
+      border border-brass/60 text-brass transition-all duration-500 ease-out
+      hover:bg-brass hover:text-ink-dark hover:tracking-[0.25em];
+  }
+
+  .noise-overlay {
+    @apply pointer-events-none absolute inset-0 bg-grain mix-blend-overlay opacity-40;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
