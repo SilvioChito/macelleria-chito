@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-ink-dark/90 via-ink-dark/55 to-ink-dark/30" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink-dark/45 via-transparent to-ink-dark/45" />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center pt-20 pb-6 sm:pb-36">
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center pt-20 pb-6 sm:pb-44">
         <motion.img
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -76,8 +76,8 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease, delay: 0.85 }}
-        className="relative z-20 w-full px-6 pb-20 flex flex-col items-center justify-center gap-4
-          sm:absolute sm:inset-x-0 sm:bottom-14 sm:w-auto sm:flex-row sm:pb-0"
+        className="relative z-20 w-full px-6 pb-24 flex flex-col items-center justify-center gap-4
+          sm:absolute sm:inset-x-0 sm:bottom-28 sm:w-auto sm:flex-row sm:pb-0"
       >
         <button
           onClick={() => {
@@ -99,7 +99,7 @@ export default function Hero() {
         </button>
       </motion.div>
 
-      <SectionDivider to="marble-dark" />
+      <SectionDivider to="marble-dark" height="h-14 sm:h-20" />
     </section>
   );
 }

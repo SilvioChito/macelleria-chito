@@ -4,7 +4,11 @@ const FILLS = {
   "ink-dark": "#1d1509",
 };
 
-export default function SectionDivider({ to, dark = false }) {
+export default function SectionDivider({
+  to,
+  dark = false,
+  height = "h-20 sm:h-32",
+}) {
   const fill = FILLS[to];
   const stroke = dark ? "#d1a52f" : "#7d5c18";
   const curve =
@@ -13,7 +17,7 @@ export default function SectionDivider({ to, dark = false }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-32 translate-y-px overflow-hidden"
+      className={`pointer-events-none absolute inset-x-0 bottom-0 ${height} translate-y-px overflow-hidden`}
     >
       <svg
         viewBox="0 0 1440 160"

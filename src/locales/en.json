@@ -32,19 +32,24 @@
     "title": "Some of our products",
     "subtitle": "Made fresh every morning. What's on the counter changes from day to day.",
     "more": "…and plenty more!",
+    "lightbox": {
+      "close": "Close",
+      "prev": "Previous photo",
+      "next": "Next photo"
+    },
     "items": [
-      { "title": "Veal sausage in tomato sauce", "category": "Charcuterie" },
-      { "title": "Beef short ribs", "category": "On the grill" },
-      { "title": "Chicken strips with vegetables", "category": "Ready to cook" },
-      { "title": "Chicken strips with asparagus and mushrooms", "category": "Ready to cook" },
-      { "title": "Sweetbread rolls", "category": "Specialities" },
-      { "title": "Pork chops", "category": "On the grill" },
-      { "title": "Bombette skewers", "category": "Local specialities" },
-      { "title": "Roman-style chicken strips", "category": "Ready to cook" },
-      { "title": "Assorted burgers", "category": "Butchery" },
-      { "title": "Breaded chicken strips", "category": "Ready to cook" },
+      { "title": "Salsiccia di vitello al pomodoro", "category": "Charcuterie" },
+      { "title": "Costine di manzo", "category": "On the grill" },
+      { "title": "Straccetti di pollo con verdure", "category": "Ready to cook" },
+      { "title": "Straccetti di pollo con asparagi e funghi", "category": "Ready to cook" },
+      { "title": "Involtini di animelle", "category": "Specialities" },
+      { "title": "Braciole", "category": "On the grill" },
+      { "title": "Bombette", "category": "Local specialities" },
+      { "title": "Straccetti alla romana", "category": "Ready to cook" },
+      { "title": "Hamburger assortiti", "category": "Butchery" },
+      { "title": "Straccetti di pollo impanati", "category": "Ready to cook" },
       { "title": "Zampina", "category": "Local specialities" },
-      { "title": "Chicken fan skewers", "category": "Ready to cook" }
+      { "title": "Ventagli di pollo", "category": "Ready to cook" }
     ]
   },
   "reviews": {

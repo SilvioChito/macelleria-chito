@@ -32,6 +32,11 @@
     "title": "Alcuni dei nostri prodotti",
     "subtitle": "Preparati freschi ogni mattina. Quello che trovi al banco cambia di giorno in giorno.",
     "more": "…e tanto altro!",
+    "lightbox": {
+      "close": "Chiudi",
+      "prev": "Foto precedente",
+      "next": "Foto successiva"
+    },
     "items": [
       { "title": "Salsiccia di vitello al pomodoro", "category": "Salumeria" },
       { "title": "Costine di manzo", "category": "Alla griglia" },

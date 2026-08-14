@@ -1,7 +1,9 @@
+import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import SectionDivider from "./SectionDivider";
 import SectionDoodles from "./SectionDoodles";
+import Lightbox from "./Lightbox";
 import salsicciaVitello from "../assets/photos/gallery/salsiccia-vitello.jpeg";
 import costineManzo from "../assets/photos/gallery/costine-manzo.jpeg";
 import straccettiVerdure from "../assets/photos/gallery/straccetti-verdure.jpeg";
@@ -55,6 +57,20 @@ export default function Gallery() {
   const { t } = useTranslation();
   const items = t("gallery.items", { returnObjects: true });
 
+  // null = closed. `direction` drives the slide-in side of the next photo.
+  const [openIndex, setOpenIndex] = useState(null);
+  const [direction, setDirection] = useState(1);
+
+  const close = useCallback(() => setOpenIndex(null), []);
+  const prev = useCallback(() => {
+    setDirection(-1);
+    setOpenIndex((i) => (i - 1 + items.length) % items.length);
+  }, [items.length]);
+  const next = useCallback(() => {
+    setDirection(1);
+    setOpenIndex((i) => (i + 1) % items.length);
+  }, [items.length]);
+
   return (
     <section id="gallery" className="relative bg-marble py-28 sm:py-36">
       <SectionDoodles set="gallery" />
@@ -83,30 +99,41 @@ export default function Gallery() {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, ease, delay: (i % 4) * 0.08 }}
-              className={`group relative overflow-hidden bg-ink-dark ${tiles[i % tiles.length]}`}
+              className={`group relative overflow-hidden rounded-xl sm:rounded-2xl bg-ink-dark
+                shadow-[0_10px_28px_-20px_rgba(43,32,19,0.6)]
+                transition-shadow duration-500 hover:shadow-[0_16px_36px_-20px_rgba(43,32,19,0.7)]
+                ${tiles[i % tiles.length]}`}
             >
               <img
                 src={photos[i % photos.length]}
                 alt={item.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.08]"
+                className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
               />
 
-              {/* Legibility scrim, deepens on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-dark via-ink-dark/20 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
-              {/* Warm oxblood wash that blooms in on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-oxblood/45 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+              {/* Soft scrim, just enough to keep the caption readable */}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-dark/80 via-ink-dark/10 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-90" />
 
-              {/* Permanent hairline + inset frame that draws itself on hover */}
-              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-brass/15 transition-all duration-500 group-hover:ring-brass/45" />
-              <div className="pointer-events-none absolute inset-2.5 border border-brass/0 transition-all duration-700 group-hover:inset-[14px] group-hover:border-brass/25" />
+              {/* Single hairline, follows the rounded corners */}
+              <div className="pointer-events-none absolute inset-0 rounded-xl sm:rounded-2xl ring-1 ring-inset ring-marble/15 transition-colors duration-500 group-hover:ring-marble/30" />
 
-              <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:-translate-y-1">
-                <span className="block font-serif text-base sm:text-lg text-marble leading-snug text-balance">
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                <span className="block font-script italic text-lg sm:text-xl text-marble/95 leading-snug text-balance">
                   {item.title}
                 </span>
-                <span className="mt-2 block h-px w-0 bg-brass/70 transition-all duration-700 ease-out group-hover:w-12" />
+                <span className="mt-1.5 block h-px w-0 bg-marble/40 transition-all duration-700 ease-out group-hover:w-10" />
               </figcaption>
+
+              {/* Click target covering the whole tile — opens the lightbox */}
+              <button
+                type="button"
+                onClick={() => {
+                  setDirection(1);
+                  setOpenIndex(i);
+                }}
+                aria-label={item.title}
+                className="absolute inset-0 cursor-zoom-in rounded-xl sm:rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brass"
+              />
             </motion.figure>
           ))}
         </div>
@@ -142,6 +169,20 @@ export default function Gallery() {
       </div>
 
       <SectionDivider to="marble-dark" />
+
+      <AnimatePresence>
+        {openIndex !== null && (
+          <Lightbox
+            photos={photos}
+            items={items}
+            index={openIndex}
+            direction={direction}
+            onClose={close}
+            onPrev={prev}
+            onNext={next}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
