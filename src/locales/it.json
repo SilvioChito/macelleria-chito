@@ -3,17 +3,16 @@
     "home": "Home",
     "about": "Chi siamo",
     "gallery": "Galleria",
-    "reviews": "Recensioni",
+    "reviews": "Dicono di noi",
     "contact": "Contatti"
   },
   "hero": {
     "eyebrow": "Dal 1964 · Matera",
-    "titleLine1": "Dai pronti cuoci",
+    "titleLine1": "Dai pronti-a-cuocere",
     "titleLine2": "ai cibi cotti",
     "subtitle": "Tagli pregiati di bovini, suini, ovini e pollame, insieme a specialità pronte a cuocere preparate ogni giorno con la cura artigianale della famiglia Chito.",
     "cta1": "Scopri i nostri prodotti",
-    "cta2": "Vieni a trovarci",
-    "scroll": "Scorri"
+    "cta2": "Vieni a trovarci"
   },
   "about": {
     "eyebrow": "La nostra storia",
@@ -23,15 +22,16 @@
     "badgeYear": "1964",
     "badgeCaption": "seconda generazione",
     "values": [
-      { "title": "Pronti a cuocere", "desc": "Portate farcite e preparate ogni giorno, pronte per padella, piastra o forno." },
-      { "title": "Consorzio Coalvi", "desc": "Affiliati al Consorzio di Tutela della Razza Piemontese: tracciabilità totale e benessere animale garantiti." },
-      { "title": "Spedizioni refrigerate", "desc": "Corrieri specializzati a temperatura controllata (0–4°C), dal nostro banco alla tua porta." }
+      { "title": "Pronti a cuocere", "desc": "Ogni mattina prepariamo al banco involtini, straccetti, spiedini e bombette, farciti con formaggi selezionati, verdure fresche o salumi locali. Li porti a casa e vanno dritti in padella, sulla piastra o in forno: il lavoro lungo lo abbiamo già fatto noi." },
+      { "title": "Consorzio Coalvi", "desc": "Siamo affiliati al Consorzio di Tutela della Razza Piemontese. Ogni capo è tracciato dall'allevamento al banco, secondo un disciplinare che regola alimentazione e benessere animale. È la carne del fassone piemontese: magra, tenera e con una resa in cottura che si vede." },
+      { "title": "Spedizioni refrigerate", "desc": "Ci appoggiamo a corrieri specializzati nel trasporto di alimentari freschi, con furgoni refrigerati e contenitori isotermici che mantengono la temperatura tra 0 e 4 °C per tutto il tragitto. La catena del freddo non si interrompe mai: quello che esce dal nostro banco arriva a casa tua nelle stesse condizioni." }
     ]
   },
   "gallery": {
     "eyebrow": "Cosa puoi trovare nella nostra bottega",
     "title": "Alcuni dei nostri prodotti",
-    "subtitle": "Un assaggio visivo del nostro lavoro quotidiano in bottega, a Matera.",
+    "subtitle": "Preparati freschi ogni mattina. Quello che trovi al banco cambia di giorno in giorno.",
+    "more": "…e tanto altro!",
     "items": [
       { "title": "Salsiccia di vitello al pomodoro", "category": "Salumeria" },
       { "title": "Costine di manzo", "category": "Alla griglia" },
@@ -48,11 +48,10 @@
     ]
   },
   "reviews": {
-    "eyebrow": "Cosa dicono di noi",
-    "title": "Le recensioni dei nostri clienti",
-    "subtitle": "Recensioni raccolte da Google — la fiducia si guadagna un cliente alla volta.",
-    "cta": "Lascia la tua recensione",
+    "eyebrow": "Recensioni Google",
+    "title": "Cosa dicono di noi…",
     "verified": "Verificata",
+    "writeReview": "Scrivi una recensione su Google",
     "items": [
       { "name": "Marco R.", "rating": 5, "text": "Carne di una qualità straordinaria. I loro pronti a cuocere salvano la cena con classe. Personale gentilissimo e super preparato!" },
       { "name": "Giulia B.", "rating": 5, "text": "La vera tradizione unita all'innovazione. La costata frollata che ho preso per il weekend era semplicemente burro. Immancabile." },
@@ -66,7 +65,7 @@
   "contact": {
     "eyebrow": "Vieni a trovarci",
     "title": "Ti aspettiamo in bottega",
-    "subtitle": "Passa a trovarci, chiamaci o scrivici — la porta è sempre aperta.",
+    "subtitle": "Chiamaci o scrivici per ordini e informazioni.",
     "addressLabel": "Indirizzo",
     "address": "Via San Pardo 97, Matera (MT)",
     "hoursLabel": "Orari",
@@ -79,6 +78,7 @@
     "phone": "+39 0835 261984",
     "emailLabel": "Email",
     "email": "macelleriachito@gmail.com",
-    "mapNote": "Mappa interattiva"
+    "mapNote": "Mappa interattiva",
+    "directions": "Indicazioni →"
   }
 }

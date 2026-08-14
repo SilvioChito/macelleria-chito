@@ -1,0 +1,5 @@
+# Only declares where the functions live — build command and publish directory
+# are left to the Netlify UI settings so this file can't override a working deploy.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import SectionDivider from "./SectionDivider";
+import SectionDoodles from "./SectionDoodles";
 import salsicciaVitello from "../assets/photos/gallery/salsiccia-vitello.jpeg";
 import costineManzo from "../assets/photos/gallery/costine-manzo.jpeg";
 import straccettiVerdure from "../assets/photos/gallery/straccetti-verdure.jpeg";
@@ -32,13 +33,22 @@ const photos = [
   ventagliPollo,
 ];
 
-const spans = [
-  "sm:col-span-2 sm:row-span-2",
-  "",
-  "",
-  "",
-  "sm:col-span-2",
-  "",
+// Mosaic tiles. Mobile/tablet: 2 columns, with two full-width "banner" tiles
+// breaking the rhythm. Desktop (lg): an explicitly placed 6x6 mosaic so the
+// large, tall and wide tiles always land where they were designed to.
+const tiles = [
+  "col-span-2 row-span-3 lg:col-start-1 lg:row-start-1 lg:col-span-3 lg:row-span-2",
+  "row-span-2 lg:col-start-4 lg:row-start-1 lg:col-span-2 lg:row-span-1",
+  "row-span-2 lg:col-start-6 lg:row-start-1 lg:col-span-1 lg:row-span-2",
+  "row-span-2 lg:col-start-4 lg:row-start-2 lg:col-span-2 lg:row-span-1",
+  "row-span-2 lg:col-start-1 lg:row-start-3 lg:col-span-2 lg:row-span-2",
+  "col-span-2 row-span-3 lg:col-start-3 lg:row-start-3 lg:col-span-2 lg:row-span-1",
+  "row-span-2 lg:col-start-5 lg:row-start-3 lg:col-span-2 lg:row-span-2",
+  "row-span-2 lg:col-start-3 lg:row-start-4 lg:col-span-2 lg:row-span-1",
+  "row-span-2 lg:col-start-1 lg:row-start-5 lg:col-span-1 lg:row-span-2",
+  "row-span-2 lg:col-start-2 lg:row-start-5 lg:col-span-2 lg:row-span-1",
+  "row-span-2 lg:col-start-4 lg:row-start-5 lg:col-span-3 lg:row-span-2",
+  "row-span-2 lg:col-start-2 lg:row-start-6 lg:col-span-2 lg:row-span-1",
 ];
 
 export default function Gallery() {
@@ -47,7 +57,8 @@ export default function Gallery() {
 
   return (
     <section id="gallery" className="relative bg-marble py-28 sm:py-36">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <SectionDoodles set="gallery" />
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -64,35 +75,70 @@ export default function Gallery() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-3 auto-rows-[220px] gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-6 auto-rows-[110px] sm:auto-rows-[150px] lg:auto-rows-[175px] gap-3 sm:gap-4">
           {items.map((item, i) => (
-            <motion.div
+            <motion.figure
               key={item.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, ease, delay: (i % 3) * 0.1 }}
-              className={`group relative overflow-hidden ${spans[i % spans.length]}`}
+              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.8, ease, delay: (i % 4) * 0.08 }}
+              className={`group relative overflow-hidden bg-ink-dark ${tiles[i % tiles.length]}`}
             >
               <img
                 src={photos[i % photos.length]}
                 alt={item.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.08]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-dark/90 via-ink-dark/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
-                <span className="block text-[10px] uppercase tracking-[0.25em] text-brass mb-1">
-                  {item.category}
-                </span>
-                <span className="block font-serif text-lg text-marble">
+
+              {/* Legibility scrim, deepens on hover */}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-dark via-ink-dark/20 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
+              {/* Warm oxblood wash that blooms in on hover */}
+              <div className="absolute inset-0 bg-gradient-to-t from-oxblood/45 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+
+              {/* Permanent hairline + inset frame that draws itself on hover */}
+              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-brass/15 transition-all duration-500 group-hover:ring-brass/45" />
+              <div className="pointer-events-none absolute inset-2.5 border border-brass/0 transition-all duration-700 group-hover:inset-[14px] group-hover:border-brass/25" />
+
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:-translate-y-1">
+                <span className="block font-serif text-base sm:text-lg text-marble leading-snug text-balance">
                   {item.title}
                 </span>
-              </div>
-              <div className="absolute inset-0 border border-brass/0 group-hover:border-brass/30 transition-colors duration-500" />
-            </motion.div>
+                <span className="mt-2 block h-px w-0 bg-brass/70 transition-all duration-700 ease-out group-hover:w-12" />
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.4 }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.14 } } }}
+          className="mt-16 sm:mt-24 flex flex-col items-center"
+        >
+          <p className="flex flex-wrap justify-center gap-x-[0.22em] text-center font-script font-medium italic leading-[1.05] text-brass-dark text-5xl sm:text-6xl lg:text-7xl">
+            {t("gallery.more")
+              .split(" ")
+              .map((word, i) => (
+                <motion.span
+                  key={`${word}-${i}`}
+                  variants={{
+                    hidden: { opacity: 0, y: 26 },
+                    show: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.9, ease },
+                    },
+                  }}
+                  className="inline-block"
+                >
+                  {word}
+                </motion.span>
+              ))}
+          </p>
+        </motion.div>
       </div>
 
       <SectionDivider to="marble-dark" />

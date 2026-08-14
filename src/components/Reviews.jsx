@@ -1,12 +1,61 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import SectionDivider from "./SectionDivider";
+import SectionDoodles from "./SectionDoodles";
 
 const ease = [0.16, 1, 0.3, 1];
 
-const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?q=Macelleria+Chito+Recensioni&tbm=lcl#lkt=LocalPoiReviews";
+// Google Place ID for Centro Carni Chito — the same value that goes in the
+// GOOGLE_PLACE_ID env var on Netlify. Find it with Google's Place ID Finder
+// (https://developers.google.com/maps/documentation/places/web-service/place-id)
+// or in the Google Business Profile dashboard. It looks like "ChIJN1t_tDeuEmsRUsoyG83frY4".
+//
+// Once set, the rating box opens Google's "write a review" dialog for the shop
+// directly. Until then it falls back to the Maps listing, which still gets people
+// there but takes an extra tap.
+const GOOGLE_PLACE_ID = "";
+
+const MAPS_FALLBACK_URL =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Centro Carni Chito, Via San Pardo 97, Matera");
+
+const GOOGLE_REVIEWS_URL = GOOGLE_PLACE_ID
+  ? `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`
+  : MAPS_FALLBACK_URL;
+
+// Shown until the Netlify function answers, and whenever it can't (local dev,
+// missing API key, Google outage). Keep it roughly in step with the real rating.
+const FALLBACK_RATING = 4.8;
+
+const RATING_ENDPOINT = "/.netlify/functions/google-reviews";
+
+// Five stars filled proportionally to the rating, so the visual can't drift away
+// from the number next to it.
+function RatingStars({ rating, size = 16 }) {
+  const pct = Math.max(0, Math.min(1, rating / 5)) * 100;
+
+  return (
+    <span className="relative inline-flex shrink-0" aria-hidden="true">
+      <span className="flex items-center gap-0.5">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star key={i} size={size} className="shrink-0 fill-transparent text-brass/35" />
+        ))}
+      </span>
+      <span
+        className="absolute inset-y-0 left-0 overflow-hidden"
+        style={{ width: `${pct}%` }}
+      >
+        <span className="flex w-max items-center gap-0.5">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star key={i} size={size} className="shrink-0 fill-brass text-brass" />
+          ))}
+        </span>
+      </span>
+    </span>
+  );
+}
 
 function GoogleMark() {
   return (
@@ -78,16 +127,39 @@ function ReviewCard({ review }) {
 }
 
 export default function Reviews() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const items = t("reviews.items", { returnObjects: true });
   const loop = [...items, ...items];
+  const [rating, setRating] = useState(FALLBACK_RATING);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(RATING_ENDPOINT, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.rating === "number") setRating(data.rating);
+      })
+      .catch(() => {
+        // Offline, local dev, or the key isn't set — the fallback already covers it.
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  // Google shows "4,8" in Italian and "4.8" in English — follow suit.
+  const ratingLabel = rating.toLocaleString(
+    i18n.language?.startsWith("it") ? "it-IT" : "en-GB",
+    { minimumFractionDigits: 1, maximumFractionDigits: 1 },
+  );
 
   return (
     <section
       id="reviews"
       className="relative bg-marble-dark py-28 sm:py-36 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <SectionDoodles set="reviews" />
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -96,20 +168,22 @@ export default function Reviews() {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <span className="section-eyebrow">{t("reviews.eyebrow")}</span>
-          <h2 className="section-title mt-4 mb-5 text-balance">
+          <h2 className="section-title mt-4 text-balance">
             {t("reviews.title")}
           </h2>
-          <p className="text-ink/65 leading-relaxed mb-2">
-            {t("reviews.subtitle")}
-          </p>
-          <div className="flex items-center justify-center gap-2 mt-4">
-            <div className="flex items-center gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={16} className="fill-brass text-brass" />
-              ))}
-            </div>
-            <span className="text-ink/70 text-sm">4.8/5 · Google</span>
-          </div>
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("reviews.writeReview")}
+            title={t("reviews.writeReview")}
+            className="group mt-7 inline-flex items-center gap-2.5 border border-brass-dark/40 px-5 py-2.5 transition-colors duration-500 hover:border-brass-dark/80 hover:bg-brass-dark/10"
+          >
+            <RatingStars rating={rating} />
+            <span className="text-sm text-ink/75 transition-colors duration-500 group-hover:text-ink">
+              {ratingLabel}/5 · Google
+            </span>
+          </a>
         </motion.div>
       </div>
 
@@ -124,17 +198,6 @@ export default function Reviews() {
             ))}
           </div>
         </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 mt-14 text-center">
-        <a
-          href={GOOGLE_REVIEWS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-outline"
-        >
-          {t("reviews.cta")}
-        </a>
       </div>
 
       <SectionDivider to="marble" />

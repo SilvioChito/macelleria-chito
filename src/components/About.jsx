@@ -2,11 +2,17 @@ import { Trans, useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { ChefHat, Truck } from "lucide-react";
 import SectionDivider from "./SectionDivider";
+import SectionDoodles from "./SectionDoodles";
 import coalviLogo from "../assets/logos/coalvi-logo.png";
 import aboutDavanti from "../assets/photos/about-davanti.jpg";
 import aboutDentro from "../assets/photos/about-dentro.jpeg";
 import aboutAttesa from "../assets/photos/about-attesa.jpeg";
 import aboutVetrina from "../assets/photos/about-vetrina.jpeg";
+// TODO: swap for a dedicated shot of the pronti-a-cuocere counter — this one is
+// reused from the gallery as a stand-in.
+import prontiACuocere from "../assets/photos/gallery/straccetti-verdure.jpeg";
+import coalviAlpeggio from "../assets/photos/about/coalvi-alpeggio.jpg";
+import brtFresh from "../assets/photos/about/brt-fresh.jpg";
 
 const ease = [0.16, 1, 0.3, 1];
 const icons = [ChefHat, "coalvi", Truck];
@@ -17,6 +23,22 @@ const collage = [
   { src: aboutDentro, alt: "L'interno della bottega" },
   { src: aboutAttesa, alt: "Il banco vetrina in attesa dei clienti" },
   { src: aboutVetrina, alt: "La vetrina della macelleria" },
+];
+
+// Same order as the about.values translation arrays.
+const featureMedia = [
+  {
+    src: prontiACuocere,
+    alt: "Vassoi di straccetti e preparazioni pronte a cuocere sul banco",
+  },
+  {
+    src: coalviAlpeggio,
+    alt: "Bovini di razza Piemontese all'alpeggio",
+  },
+  {
+    src: brtFresh,
+    alt: "Furgone refrigerato per la consegna di prodotti freschi",
+  },
 ];
 
 const fadeUp = {
@@ -34,6 +56,7 @@ export default function About() {
       className="relative bg-marble-dark py-28 sm:py-36 overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-marble via-transparent to-marble pointer-events-none" />
+      <SectionDoodles set="about" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
@@ -90,43 +113,74 @@ export default function About() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial="hidden"
-          animate="show"
-          transition={{ staggerChildren: 0.15 }}
-          className="grid sm:grid-cols-3 gap-6"
-        >
+        <div className="space-y-20 sm:space-y-28 lg:space-y-32">
           {values.map((value, i) => {
             const Icon = icons[i % icons.length];
+            const media = featureMedia[i % featureMedia.length];
+            const flipped = i % 2 === 1;
+
             return (
-              <motion.div
+              <motion.article
                 key={value.title}
-                variants={fadeUp}
-                transition={{ duration: 0.7, ease }}
-                className="group border-2 border-brass-dark/50 hover:border-brass-dark/80 p-8 transition-colors duration-500 bg-marble/50"
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ staggerChildren: 0.18 }}
+                className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center"
               >
-                {Icon === "coalvi" ? (
-                  <img
-                    src={coalviLogo}
-                    alt="Consorzio Coalvi"
-                    className="h-16 w-16 -ml-1 mb-3 object-contain transition-transform duration-500 group-hover:-translate-y-1"
-                  />
-                ) : (
-                  <Icon
-                    strokeWidth={1}
-                    className="h-8 w-8 text-brass mb-5 transition-transform duration-500 group-hover:-translate-y-1"
-                  />
-                )}
-                <h3 className="font-serif text-xl text-ink mb-2">
-                  {value.title}
-                </h3>
-                <p className="text-ink/60 text-sm leading-relaxed">
-                  {value.desc}
-                </p>
-              </motion.div>
+                <motion.div
+                  variants={{
+                    hidden: { opacity: 0, y: 40, scale: 0.97 },
+                    show: {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { duration: 1.1, ease },
+                    },
+                  }}
+                  className={`lg:col-span-7 ${flipped ? "lg:order-2" : ""}`}
+                >
+                  <div className="group relative aspect-[16/10] overflow-hidden bg-marble shadow-[0_26px_60px_-32px_rgba(43,32,19,0.6)]">
+                    <img
+                      src={media.src}
+                      alt={media.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-brass-dark/25" />
+                    <div className="pointer-events-none absolute inset-3 border border-marble/0 transition-all duration-1000 group-hover:inset-5 group-hover:border-marble/25" />
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  variants={fadeUp}
+                  transition={{ duration: 0.9, ease }}
+                  className={`lg:col-span-5 ${flipped ? "lg:order-1" : ""}`}
+                >
+                  <div className="flex items-center gap-4 mb-6">
+                    {Icon === "coalvi" ? (
+                      <img
+                        src={coalviLogo}
+                        alt="Consorzio Coalvi"
+                        className="h-14 w-14 object-contain"
+                      />
+                    ) : (
+                      <Icon strokeWidth={1} className="h-9 w-9 text-brass-dark" />
+                    )}
+                    <span className="h-px flex-1 bg-brass-dark/25" />
+                  </div>
+
+                  <h3 className="font-serif text-3xl sm:text-4xl text-ink mb-5 text-balance">
+                    {value.title}
+                  </h3>
+                  <p className="text-ink/70 text-base sm:text-lg leading-relaxed">
+                    {value.desc}
+                  </p>
+                </motion.div>
+              </motion.article>
             );
           })}
-        </motion.div>
+        </div>
       </div>
 
       <SectionDivider to="marble" />

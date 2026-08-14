@@ -3,7 +3,7 @@
     "home": "Home",
     "about": "About Us",
     "gallery": "Gallery",
-    "reviews": "Reviews",
+    "reviews": "What they say",
     "contact": "Contact"
   },
   "hero": {
@@ -12,8 +12,7 @@
     "titleLine2": "to cooked dishes",
     "subtitle": "Prized cuts of beef, pork, lamb and poultry, plus ready-to-cook specialities prepared every day with the Chito family's artisan care.",
     "cta1": "Discover our products",
-    "cta2": "Come visit us",
-    "scroll": "Scroll"
+    "cta2": "Come visit us"
   },
   "about": {
     "eyebrow": "Our story",
@@ -23,15 +22,16 @@
     "badgeYear": "1964",
     "badgeCaption": "second generation",
     "values": [
-      { "title": "Ready to cook", "desc": "Stuffed, prepared dishes made fresh daily, ready for the pan, the grill or the oven." },
-      { "title": "Coalvi Consortium", "desc": "Proud members of the Piemontese Breed Protection Consortium: full traceability and animal welfare, guaranteed." },
-      { "title": "Refrigerated shipping", "desc": "Specialised couriers at controlled temperature (0–4°C), from our counter straight to your door." }
+      { "title": "Ready to cook", "desc": "Every morning we prepare rolls, strips, skewers and bombette at the counter, stuffed with selected cheeses, fresh vegetables or local cured meats. Take them home and they go straight into the pan, onto the grill or into the oven: the slow work is already done." },
+      { "title": "Coalvi Consortium", "desc": "We are members of the Piemontese Breed Protection Consortium. Every animal is traced from farm to counter under a set of rules covering feed and animal welfare. This is fassone piemontese beef: lean, tender, and it holds up in the pan." },
+      { "title": "Refrigerated shipping", "desc": "We ship with couriers who specialise in fresh food, using refrigerated vans and insulated containers that hold the temperature between 0 and 4 °C for the whole journey. The cold chain never breaks: what leaves our counter reaches your door in the same condition." }
     ]
   },
   "gallery": {
     "eyebrow": "What you'll find in our shop",
     "title": "Some of our products",
-    "subtitle": "A visual taste of our everyday craft, from our shop in Matera.",
+    "subtitle": "Made fresh every morning. What's on the counter changes from day to day.",
+    "more": "…and plenty more!",
     "items": [
       { "title": "Veal sausage in tomato sauce", "category": "Charcuterie" },
       { "title": "Beef short ribs", "category": "On the grill" },
@@ -48,11 +48,10 @@
     ]
   },
   "reviews": {
-    "eyebrow": "In our customers' words",
-    "title": "What our customers say",
-    "subtitle": "Reviews collected from Google — trust is earned one customer at a time.",
-    "cta": "Leave a review",
+    "eyebrow": "Google Reviews",
+    "title": "What they say about us…",
     "verified": "Verified",
+    "writeReview": "Write a review on Google",
     "items": [
       { "name": "Marco R.", "rating": 5, "text": "Extraordinary quality meat. Their ready-to-cook dishes save dinner with style. Extremely kind and knowledgeable staff!" },
       { "name": "Giulia B.", "rating": 5, "text": "True tradition combined with innovation. The aged ribeye I got for the weekend was simply like butter. A must." },
@@ -66,7 +65,7 @@
   "contact": {
     "eyebrow": "Come visit us",
     "title": "We'll be waiting for you",
-    "subtitle": "Stop by, call us, or write to us — the door is always open.",
+    "subtitle": "Call or write to us for orders and information.",
     "addressLabel": "Address",
     "address": "Via San Pardo 97, Matera (MT), Italy",
     "hoursLabel": "Hours",
@@ -79,6 +78,7 @@
     "phone": "+39 0835 261984",
     "emailLabel": "Email",
     "email": "macelleriachito@gmail.com",
-    "mapNote": "Interactive map"
+    "mapNote": "Interactive map",
+    "directions": "Directions →"
   }
 }
