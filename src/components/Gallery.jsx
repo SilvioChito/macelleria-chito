@@ -111,18 +111,11 @@ export default function Gallery() {
                 className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
               />
 
-              {/* Soft scrim, just enough to keep the caption readable */}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-dark/80 via-ink-dark/10 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-90" />
+              {/* Soft scrim, kept for depth now that the tiles carry no caption */}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-dark/60 via-ink-dark/5 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-75" />
 
               {/* Single hairline, follows the rounded corners */}
               <div className="pointer-events-none absolute inset-0 rounded-xl sm:rounded-2xl ring-1 ring-inset ring-marble/15 transition-colors duration-500 group-hover:ring-marble/30" />
-
-              <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-                <span className="block font-script italic text-lg sm:text-xl text-marble/95 leading-snug text-balance">
-                  {item.title}
-                </span>
-                <span className="mt-1.5 block h-px w-0 bg-marble/40 transition-all duration-700 ease-out group-hover:w-10" />
-              </figcaption>
 
               {/* Click target covering the whole tile — opens the lightbox */}
               <button

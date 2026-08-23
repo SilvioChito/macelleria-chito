@@ -99,11 +99,9 @@ export default function Lightbox({
           className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8)]"
         />
 
+        {/* Only the position counter — the dish names are not shown. */}
         <figcaption className="text-center">
-          <span className="block font-script italic text-2xl sm:text-3xl text-marble/95 text-balance">
-            {item.title}
-          </span>
-          <span className="mt-2 block font-sans text-[10px] uppercase tracking-[0.28em] text-brass/80">
+          <span className="block font-sans text-[10px] uppercase tracking-[0.28em] text-brass/80">
             {index + 1}/{items.length}
           </span>
         </figcaption>

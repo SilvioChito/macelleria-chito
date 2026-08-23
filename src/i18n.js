@@ -15,8 +15,11 @@ i18n
     fallbackLng: "it",
     supportedLngs: ["it", "en"],
     interpolation: { escapeValue: false },
+    // Italian is the default everywhere (desktop and mobile): the browser
+    // language is deliberately not consulted, so only an explicit choice by
+    // the visitor — stored in localStorage — switches away from it.
     detection: {
-      order: ["localStorage", "navigator"],
+      order: ["localStorage"],
       caches: ["localStorage"],
       lookupLocalStorage: "chito-lang",
     },
