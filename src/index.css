@@ -48,7 +48,11 @@
   }
 
   .section-title {
-    @apply font-serif text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.05];
+    /* Chonburi carries far more ink than the old Fredoka, so the display sizes
+       step down one notch and the tracking pulls in slightly to keep headings
+       from overpowering the page. */
+    @apply font-serif text-[2rem] sm:text-[2.75rem] md:text-[3.375rem] text-ink
+      leading-[1.12] tracking-[-0.015em];
   }
 
   .btn-primary {

@@ -138,7 +138,7 @@ export default function Gallery() {
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.14 } } }}
           className="mt-16 sm:mt-24 flex flex-col items-center"
         >
-          <p className="flex flex-wrap justify-center gap-x-[0.22em] text-center font-script font-medium italic leading-[1.05] text-brass-dark text-5xl sm:text-6xl lg:text-7xl">
+          <p className="flex flex-wrap justify-center gap-x-[0.22em] text-center font-script leading-[1.15] text-brass-dark text-[2.25rem] sm:text-5xl lg:text-6xl">
             {t("gallery.more")
               .split(" ")
               .map((word, i) => (

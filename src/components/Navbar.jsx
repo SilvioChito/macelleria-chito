@@ -56,7 +56,7 @@ export default function Navbar() {
           className="flex items-center gap-3 group"
           aria-label="Centro Carni Chito — Home"
         >
-          <span className="font-serif text-lg tracking-wide text-marble">
+          <span className="font-serif text-base sm:text-lg tracking-normal text-marble">
             Centro Carni <span className="text-brass">Chito</span>
           </span>
         </button>

@@ -56,7 +56,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.5 }}
-            className="block italic text-brass font-script font-medium"
+            className="block text-brass font-script"
           >
             {t("hero.titleLine2")}
           </motion.span>
