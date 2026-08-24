@@ -9,11 +9,21 @@
 
   html {
     @apply scroll-smooth;
+    /* `overflow-x` on <body> alone propagates to the viewport and still lets the
+       document itself grow wider than the screen on mobile, which leaves the
+       page rendered zoomed-out with a dead strip down one side. Clipping on
+       <html> as well caps the layout at the screen width. `clip` (unlike
+       `hidden`) does not turn the element into a scroll container, so
+       position: fixed/sticky keep working; `hidden` stays as the fallback. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-marble text-ink font-sans antialiased;
+    max-width: 100%;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {

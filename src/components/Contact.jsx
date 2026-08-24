@@ -15,7 +15,7 @@ export default function Contact() {
   const hours = t("contact.hours", { returnObjects: true });
 
   return (
-    <section id="contact" className="relative bg-marble py-28 sm:py-36">
+    <section id="contact" className="relative overflow-x-clip bg-marble py-28 sm:py-36">
       <SectionDoodles set="contact" />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
         <motion.div
@@ -40,21 +40,21 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.9, ease }}
-            className="lg:col-span-2 flex flex-col gap-8"
+            className="lg:col-span-2 min-w-0 flex flex-col gap-8"
           >
-            <div className="flex gap-4">
+            <div className="flex min-w-0 gap-4">
               <MapPin className="h-5 w-5 text-brass shrink-0 mt-1" strokeWidth={1.5} />
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-ink/40 mb-1">
                   {t("contact.addressLabel")}
                 </p>
-                <p className="text-ink/85">{t("contact.address")}</p>
+                <p className="text-ink/85 break-words">{t("contact.address")}</p>
               </div>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex min-w-0 gap-4">
               <Clock className="h-5 w-5 text-brass shrink-0 mt-1" strokeWidth={1.5} />
-              <div className="w-full">
+              <div className="min-w-0 flex-1">
                 <p className="text-xs uppercase tracking-[0.2em] text-ink/40 mb-2">
                   {t("contact.hoursLabel")}
                 </p>
@@ -62,17 +62,17 @@ export default function Contact() {
                   {hours.map((h) => (
                     <li
                       key={h.day}
-                      className="flex justify-between gap-6 text-sm text-ink/75 max-w-xs"
+                      className="flex flex-wrap justify-between gap-x-6 gap-y-0.5 text-sm text-ink/75 max-w-xs"
                     >
                       <span>{h.day}</span>
-                      <span className="text-ink/50">{h.time}</span>
+                      <span className="ml-auto text-ink/50">{h.time}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex min-w-0 gap-4">
               <Phone className="h-5 w-5 text-brass shrink-0 mt-1" strokeWidth={1.5} />
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-ink/40 mb-1">
@@ -87,7 +87,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex min-w-0 gap-4">
               <Mail className="h-5 w-5 text-brass shrink-0 mt-1" strokeWidth={1.5} />
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-ink/40 mb-1">
@@ -95,7 +95,7 @@ export default function Contact() {
                 </p>
                 <a
                   href={`mailto:${t("contact.email")}`}
-                  className="text-ink/85 hover:text-oxblood transition-colors"
+                  className="text-ink/85 break-words hover:text-oxblood transition-colors"
                 >
                   {t("contact.email")}
                 </a>
@@ -108,7 +108,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.9, ease }}
-            className="lg:col-span-3"
+            className="lg:col-span-3 min-w-0"
           >
             <div className="relative h-full">
               {/* Offset brass "passe-partout" frame sitting behind the map */}
